@@ -160,4 +160,33 @@ export class AuthController {
       });
     }
   }
+
+  static async deleteAccount(req, res) {
+    try {
+      const { password } = req.body;
+      
+      // Vérifier le mot de passe
+      const user = await User.verifyPassword(req.user.email, password);
+      if (!user) {
+        return res.status(400).json({
+          success: false,
+          message: 'Mot de passe incorrect'
+        });
+      }
+      
+      // Supprimer toutes les données associées à l'utilisateur
+      await User.deleteWithRelations(req.user.id);
+      
+      res.json({
+        success: true,
+        message: 'Compte supprimé avec succès'
+      });
+    } catch (error) {
+      console.error('Erreur suppression compte:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Erreur lors de la suppression du compte'
+      });
+    }
+  }
 }

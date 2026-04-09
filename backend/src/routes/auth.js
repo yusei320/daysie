@@ -11,7 +11,8 @@ router.post('/login', validate(schemas.login), AuthController.login);
 
 // Routes protégées
 router.get('/profile', authenticateToken, AuthController.getProfile);
-router.put('/profile', authenticateToken, AuthController.updateProfile);
-router.put('/password', authenticateToken, AuthController.changePassword);
+router.put('/profile', authenticateToken, validate(schemas.updateProfile), AuthController.updateProfile);
+router.put('/password', authenticateToken, validate(schemas.changePassword), AuthController.changePassword);
+router.delete('/account', authenticateToken, validate(schemas.deleteAccount), AuthController.deleteAccount);
 
 export default router;

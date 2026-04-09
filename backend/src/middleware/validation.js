@@ -129,6 +129,36 @@ export const schemas = {
       'any.required': 'Date requise'
     }),
     invoice_id: Joi.number().integer().positive().allow(null)
+  }),
+
+  // Profil utilisateur
+  updateProfile: Joi.object({
+    name: Joi.string().min(2).max(100).messages({
+      'string.min': 'Le nom doit contenir au moins 2 caractères',
+      'string.max': 'Le nom ne peut pas dépasser 100 caractères'
+    }),
+    email: Joi.string().email().messages({
+      'string.email': 'Email invalide'
+    }),
+    avatar: Joi.string().allow('')
+  }),
+
+  // Changement de mot de passe
+  changePassword: Joi.object({
+    currentPassword: Joi.string().required().messages({
+      'any.required': 'Mot de passe actuel requis'
+    }),
+    newPassword: Joi.string().min(6).required().messages({
+      'string.min': 'Le nouveau mot de passe doit contenir au moins 6 caractères',
+      'any.required': 'Nouveau mot de passe requis'
+    })
+  }),
+
+  // Suppression de compte
+  deleteAccount: Joi.object({
+    password: Joi.string().required().messages({
+      'any.required': 'Mot de passe requis'
+    })
   })
 };
 

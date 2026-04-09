@@ -10,7 +10,13 @@ import { fileURLToPath } from 'url';
 
 // Importations des modules
 import { runMigrations } from './database/migrate.js';
+import { seedData } from './database/seed.js';
 import authRoutes from './routes/auth.js';
+import clientRoutes from './routes/clients.js';
+import projectRoutes from './routes/projects.js';
+import taskRoutes from './routes/tasks.js';
+import dashboardRoutes from './routes/dashboard.js';
+import uploadRoutes from './routes/upload.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -62,9 +68,15 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Servir les fichiers statiques du frontend
 app.use(express.static(path.join(__dirname, '../../frontend')));
+app.use('/uploads', express.static(path.join(__dirname, '../../uploads')));
 
 // Routes API
 app.use('/api/auth', authRoutes);
+app.use('/api/clients', clientRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/upload', uploadRoutes);
 
 // Route de santé
 app.get('/api/health', (req, res) => {
@@ -123,8 +135,12 @@ app.use((error, req, res, next) => {
 const startServer = async () => {
   try {
     // Exécuter les migrations
-    console.log('🔄 Exécution des migrations...');
+    console.log('?? Exécution des migrations...');
     await runMigrations();
+    
+    // Créer les données de test
+    console.log('?? Création des données de test...');
+    await seedData();
     
     // Démarrer le serveur
     app.listen(PORT, () => {

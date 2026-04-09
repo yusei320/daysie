@@ -1,0 +1,275 @@
+# PROMPT POUR STITCH - CRÉATION INTERFACE TECHSERVICE MANAGER
+
+## CONTEXTE DU PROJET
+TechService Manager est une application de gestion de services technologiques déjà développée avec:
+- Backend Node.js + Express + SQLite
+- Frontend SPA vanilla JS + Tailwind CSS
+- API RESTful complète avec JWT
+- Modules: Dashboard, Clients, Projets, Tâches, Profil
+
+## OBJECTIF
+Créer une interface utilisateur moderne, professionnelle et intuitive pour l'application existante. L'interface doit être responsive, accessible et offrir une excellente expérience utilisateur.
+
+## SPÉCIFICATIONS TECHNIQUES
+
+### Framework et Technologies
+- **Frontend**: React.js avec TypeScript (remplacer le vanilla JS actuel)
+- **Styling**: Tailwind CSS (garder l'existant)
+- **State Management**: Redux Toolkit ou Zustand
+- **Routing**: React Router
+- **HTTP Client**: Axios
+- **Form Handling**: React Hook Form + Zod
+- **UI Components**: Headless UI + Radix UI
+- **Icons**: Lucide React
+- **Charts**: Recharts ou Chart.js
+- **Animations**: Framer Motion
+
+### Structure du Projet
+```
+src/
+  components/          # Composants réutilisables
+    ui/                # Composants UI de base
+    forms/             # Formulaires
+    layouts/           # Layouts
+  pages/               # Pages principales
+    Dashboard/
+    Clients/
+    Projects/
+    Tasks/
+    Profile/
+  hooks/               # Hooks personnalisés
+  services/            # Services API
+  store/               # State management
+  types/               # Types TypeScript
+  utils/               # Utilitaires
+```
+
+## DÉTAILS DES PAGES
+
+### 1. Dashboard
+- **Widgets statistiques**: Cartes avec icônes, chiffres clés et tendances
+- **Graphiques**: 
+  - Graphique circulaire pour la répartition des statuts de projets
+  - Graphique en barres pour l'évolution mensuelle
+  - Graphique linéaire pour les revenus
+- **Activité récente**: Timeline des dernières actions
+- **Tâches en cours**: Liste des tâches urgentes
+- **Projets actifs**: Cartes des projets en cours
+- **Navigation rapide**: Raccourcis vers les modules principaux
+
+### 2. Clients
+- **Liste principale**: Tableau avec filtres avancés, recherche, pagination
+- **Cartes client**: Vue en grille avec avatars et informations clés
+- **Fiche client détaillée**: Modal avec onglets (Infos, Projets, Factures, Historique)
+- **Formulaire d'ajout**: Multi-étapes avec validation en temps réel
+- **Import/Export**: Fonctionnalité d'import CSV/Excel
+
+### 3. Projets
+- **Vue Kanban**: Tableau avec colonnes (Planification, En cours, Révision, Terminé)
+- **Timeline Gantt**: Vue temporelle des projets
+- **Cartes projet**: Design riche avec progression, budget, équipe
+- **Détails projet**: Modal avec onglets (Tâches, Temps, Documents, Équipe)
+- **Gestion des ressources**: Allocation des ressources par projet
+
+### 4. Tâches
+- **Vue Liste**: Tableau avec colonnes personnalisables
+- **Vue Cartes**: Grille avec filtres et tri
+- **Vue Calendrier**: Integration avec un calendrier mensuel/semaine
+- **Time Tracking**: Suivi du temps passé sur chaque tâche
+- **Assignation**: Sélection d'équipe et affectation automatique
+
+### 5. Profil Utilisateur
+- **Informations personnelles**: Formulaire avec avatar upload
+- **Préférences**: Thème, langue, notifications
+- **Sécurité**: Changement mot de passe, 2FA
+- **Statistiques**: Productivité personnelle, temps travaillé
+- **Intégrations**: Connexions avec outils externes
+
+## COMPOSANTS UI REQUIS
+
+### Composants de Base
+- **Button**: Variants (primary, secondary, outline, ghost, destructive)
+- **Input**: Types (text, email, password, number, date, file)
+- **Select**: Simple, multi-select, avec recherche
+- **Textarea**: Avec compteur de caractères
+- **Checkbox/Radio**: Groupes personnalisés
+- **Modal**: Différentes tailles et animations
+- **Dropdown**: Menu contextuel personnalisable
+- **Badge**: Variants (default, success, warning, error)
+- **Avatar**: Avec initiales ou image
+- **Skeleton**: État de chargement
+
+### Composants Complexes
+- **DataTable**: Tri, filtres, pagination, export
+- **KanbanBoard**: Drag & drop, colonnes personnalisables
+- **Calendar**: Vue mensuelle/semaine/jour
+- **ChartContainer**: Wrapper pour graphiques
+- **FormBuilder**: Générateur de formulaires dynamiques
+- **NotificationCenter**: Système de notifications
+- **SearchBar**: Recherche globale avec suggestions
+
+## DESIGN SYSTEM
+
+### Palette de Couleurs
+```css
+/* Primary */
+--primary-50: #eff6ff
+--primary-500: #3b82f6
+--primary-600: #2563eb
+--primary-900: #1e3a8a
+
+/* Secondary */
+--secondary-50: #f8fafc
+--secondary-500: #64748b
+--secondary-600: #475569
+
+/* Success */
+--success-50: #f0fdf4
+--success-500: #22c55e
+--success-600: #16a34a
+
+/* Warning */
+--warning-50: #fffbeb
+--warning-500: #f59e0b
+--warning-600: #d97706
+
+/* Error */
+--error-50: #fef2f2
+--error-500: #ef4444
+--error-600: #dc2626
+```
+
+### Typographie
+- **Titres**: Inter, poids 600-800
+- **Texte**: Inter, poids 400-500
+- **Code**: JetBrains Mono
+- **Tailles**: xs (12px), sm (14px), base (16px), lg (18px), xl (20px), 2xl (24px), 3xl (30px)
+
+### Espacement
+- **Base**: 4px (0.25rem)
+- **Scale**: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px
+
+### Ombres
+- **sm**: 0 1px 2px 0 rgb(0 0 0 / 0.05)
+- **md**: 0 4px 6px -1px rgb(0 0 0 / 0.1)
+- **lg**: 0 10px 15px -3px rgb(0 0 0 / 0.1)
+- **xl**: 0 20px 25px -5px rgb(0 0 0 / 0.1)
+
+## EXPÉRIENCE UTILISATEUR
+
+### Navigation
+- **Sidebar**: Collapsible avec recherche rapide
+- **Top Bar**: Notifications, profil, recherche globale
+- **Breadcrumbs**: Navigation hiérarchique claire
+- **Raccourcis clavier**: Accessibilité et productivité
+
+### Interactions
+- **Hover States**: Feedback visuel immédiat
+- **Loading States**: Skeletons et spinners
+- **Error States**: Messages d'erreur clairs et actions
+- **Empty States**: Design attractif pour les états vides
+- **Success Feedback**: Confirmations et animations
+
+### Responsive Design
+- **Mobile**: < 768px - Navigation hamburger, vues simplifiées
+- **Tablet**: 768px - 1024px - Sidebar rétractable, layouts adaptés
+- **Desktop**: > 1024px - Interface complète, multi-colonnes
+
+## ACCESSIBILITÉ
+
+### WCAG 2.1 AA
+- **Contraste**: Minimum 4.5:1 pour le texte normal
+- **Navigation**: Clavier complète, focus visible
+- **Screen Readers**: ARIA labels appropriés
+- **Réduction mouvement**: Respecter prefers-reduced-motion
+
+### Composants Accessibles
+- **Formulaires**: Labels associés, messages d'erreur
+- **Modals**: Focus trap, échappement possible
+- **Tables**: Captions, scope approprié
+- **Graphiques**: Alternatives textuelles
+
+## PERFORMANCE
+
+### Optimisations
+- **Code Splitting**: Lazy loading des routes
+- **Images**: Optimisation WebP, lazy loading
+- **Bundle Size**: Tree shaking, compression
+- **Caching**: Service worker pour offline
+
+### Métriques Cibles
+- **FCP**: < 1.8s
+- **LCP**: < 2.5s
+- **FID**: < 100ms
+- **CLS**: < 0.1
+
+## INTÉGRATIONS
+
+### API Existantes
+- **Auth**: JWT tokens, refresh mechanism
+- **CRUD**: Endpoints pour clients, projets, tâches
+- **Dashboard**: Statistiques et métriques
+- **Profile**: Gestion utilisateur
+
+### Services Externes
+- **Email**: SendGrid pour notifications
+- **Stockage**: AWS S3 pour avatars et fichiers
+- **Analytics**: Google Analytics ou Plausible
+- **Monitoring**: Sentry pour erreurs
+
+## DÉPLOIEMENT
+
+### Environnements
+- **Development**: Docker Compose local
+- **Staging**: Vercel/Netlify avec preview
+- **Production**: Vercel/Netlify avec domaine custom
+
+### CI/CD
+- **Tests**: Jest + Testing Library
+- **Linting**: ESLint + Prettier
+- **Type Checking**: TypeScript strict
+- **Build**: Vite pour optimisation
+
+## LIVRABLES ATTENDUS
+
+1. **Code Source Complet**: Repository Git avec tout le code
+2. **Documentation**: README, guide d'installation, API docs
+3. **Tests**: Couverture > 80% pour les composants critiques
+4. **Démo**: Application déployée avec données de test
+5. **Guide Style**: Documentation du design system
+
+## PRIORITÉS
+
+### Phase 1 (MVP)
+1. Structure React + TypeScript
+2. Composants UI de base
+3. Pages principales (Dashboard, Clients, Projets, Tâches)
+4. Navigation responsive
+5. Intégration API existante
+
+### Phase 2 (Améliorations)
+1. Design system complet
+2. Animations et micro-interactions
+3. Accessibilité complète
+4. Performance optimisations
+5. Tests automatisés
+
+### Phase 3 (Avancé)
+1. Fonctionnalités offline
+2. Notifications push
+3. Intégrations tierces
+4. Analytics avancés
+5. Multi-langues
+
+## NOTES IMPORTANTES
+
+- **Backend existant**: Ne pas modifier l'API backend
+- **Données**: Utiliser la base de données SQLite existante
+- **Auth**: Garder le système JWT actuel
+- **Design**: S'inspirer de l'interface actuelle mais la moderniser
+- **Performance**: Prioriser la vitesse de chargement
+- **UX**: Penser à l'utilisateur final (gestionnaire de services IT)
+
+---
+
+Ce prompt fournit toutes les spécifications nécessaires pour créer une interface moderne et professionnelle pour TechService Manager. L'interface doit être intuitive, performante et offrir une excellente expérience utilisateur tout en s'intégrant parfaitement avec le backend existant.
